@@ -36,17 +36,12 @@
 .bio { top: 49%; padding: 0 18px; opacity: var(--reveal); transform: translateY(calc(30px * (1 - var(--reveal)))); }
 .bio p { margin: 0 auto 1em; font-size: clamp(16px,1.55vw,24px); line-height: 1.5; text-wrap: balance; }
 .bio p + p { color: #cce4ef; font-size: clamp(13px,1.15vw,18px); }
-.intro .engagement { top: auto; bottom: 20px; right: 24px; }
-.intro .engagement button { color: white; border-color: #ffffff6b; }
-.intro .engagement-status { top: auto; bottom: 51px; }
 .intro .explore { display: none; bottom: 7%; color: white; width: fit-content; font-size: 10px; text-decoration: none; opacity: var(--hint); }
 .scrub .explore { display: grid; justify-items: center; gap: 13px; }
 .explore:focus-visible { opacity: 1; }
 #about { scroll-margin-top: 105px; }
 @media (max-width: 700px) {
   .intro h1 { font-size: 11vw; }
-  .intro .engagement { right: 12px; bottom: 10px; }
-  .intro .engagement-status { bottom: 36px; }
   .intro .explore { bottom: 11%; }
   .bio { top: 47%; }
 }
