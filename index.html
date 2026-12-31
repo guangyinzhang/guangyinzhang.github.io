@@ -9,13 +9,6 @@
     body.dark-mode { --bg-color:#081216; --text-color:#eef8f8; --secondary-text:#a9c0c2; --header-bg:rgba(10,25,30,.78); --card-bg:rgba(13,31,36,.76); --nav-bg:rgba(8,18,22,.86); --border-color:rgba(145,208,207,.19); --accent-color:#6fddd0; --button-hover:#173239; --grid-color:rgba(117,218,209,.065); --glow-a:rgba(42,153,155,.20); --glow-b:rgba(57,97,180,.15); }
     html { scroll-behavior:smooth; }
     body { font-family:Arial,Helvetica,sans-serif; margin:0; color:var(--text-color); background:radial-gradient(circle at 8% 2%,var(--glow-a),transparent 27rem),radial-gradient(circle at 91% 24%,var(--glow-b),transparent 29rem),linear-gradient(90deg,var(--grid-color) 1px,transparent 1px),linear-gradient(var(--grid-color) 1px,transparent 1px),var(--bg-color); background-size:auto,auto,42px 42px,42px 42px,auto; background-attachment:fixed; line-height:1.7; transition:background-color .3s ease,color .3s ease; }
-    header { position:relative; background:var(--header-bg); padding:70px 20px; text-align:center; border-bottom:1px solid var(--border-color); backdrop-filter:blur(12px); }
-    header h1 { font-size:42px; margin:0; }
-    .profile-heading { display:block; }
-    @media (min-width:1300px) { header { padding:90px 20px; min-height:360px; box-sizing:border-box; } header > p:not(.engagement-status) { max-width:min(660px, calc(90% - 520px)); margin-left:auto; margin-right:auto; } .profile-photo { position:absolute; left:calc(50% + 360px); top:50%; transform:translateY(-50%); } }
-    .profile-photo { width:240px; height:300px; object-fit:cover; object-position:center 25%; border-radius:18px; border:1px solid var(--border-color); box-shadow:0 12px 28px rgba(2,19,25,.2); }
-    @media (max-width:1299px) { .profile-photo { display:block; width:150px; height:190px; margin:20px auto 0; } }
-    header p { font-size:18px; color:var(--secondary-text); }
     nav { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-color); position:sticky; top:0; z-index:1000; background:var(--nav-bg); backdrop-filter:blur(10px); }
     nav a { margin:0 10px; padding:8px 4px; text-decoration:none; color:var(--text-color); font-weight:500; }
     nav a:hover,a:hover { color:var(--accent-color); text-decoration:underline; }
@@ -68,7 +61,7 @@
     .lightbox img { max-width:min(1100px,92vw); max-height:82vh; border-radius:8px; box-shadow:0 20px 60px #000; background:#fff; }
     .lightbox button { position:absolute; top:16px; right:20px; border:0; background:transparent; color:#fff; font-size:34px; cursor:pointer; }
     footer { text-align:center; padding:30px; color:var(--secondary-text); border-top:1px solid var(--border-color); }
-    @media (max-width:700px) { header{padding:50px 20px;} header h1{font-size:34px;} nav{flex-wrap:wrap;gap:2px;} nav a{margin:0 6px;font-size:14px;} #theme-toggle{margin-left:6px;width:38px;height:38px;} .container{padding:30px 18px;} .gallery-grid{grid-template-columns:1fr;} .gallery-images img{height:120px;} }
+    @media (max-width:700px) { nav{flex-wrap:wrap;gap:2px;} nav a{margin:0 6px;font-size:14px;} #theme-toggle{margin-left:6px;width:38px;height:38px;} .container{padding:30px 18px;} .gallery-grid{grid-template-columns:1fr;} .gallery-images img{height:120px;} }
     .engagement { position:absolute; top:14px; right:20px; display:flex; align-items:center; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin:0; font-size:12px; line-height:1.4; }
     .engagement button { font:inherit; padding:3px 8px; border:1px solid var(--border-color); border-radius:999px; color:var(--accent-color); background:transparent; cursor:pointer; }
     .engagement button[aria-pressed="true"] { color:#e76a83; }
@@ -77,17 +70,28 @@
     .engagement-status:empty { display:none; }
       @media (max-width:700px) { .engagement { top:10px; right:12px; font-size:11px; gap:8px; } .engagement-status { top:34px; right:12px; } }
   </style>
+  <link rel="stylesheet" href="assets/ocean/intro.css">
+  <script defer src="assets/ocean/intro.js"></script>
 </head>
 <body class="dark-mode">
-<header>
-  <div class="profile-heading"><h1>Guangyin Zhang</h1><img class="profile-photo" src="assets/gallery/personal1.jpg" alt="Guangyin Zhang at a soccer stadium"></div>
-  <div class="engagement">
-    <span>◉ <span id="view-count">—</span> Views</span>
-    <button type="button" id="like-button" aria-pressed="false" disabled>♡ Like · <span id="like-count">—</span></button>
+<header class="intro">
+  <div class="scene">
+    <video muted playsinline preload="none" poster="assets/ocean/dusk.jpg" aria-hidden="true" data-src="assets/ocean/dive.mp4"></video>
+    <div class="identity">
+      <div class="field">Optical Engineering</div>
+      <h1>Guangyin Zhang</h1>
+    </div>
+    <div class="bio">
+      <p>Ph.D. Student in Electrical and Computer Engineering<br>University of Pittsburgh</p>
+      <p>Photoacoustic Spectroscopy · Optical Fiber Sensors<br>Trace Gas Sensing · Demodulation Algorithm</p>
+    </div>
+    <a class="explore" href="#about">Scroll to explore<svg width="20" height="30" viewBox="0 0 20 30" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="18" height="28" rx="9"/><path d="M10 7v5" stroke-width="2" stroke-linecap="round"/></svg></a>
+    <div class="engagement">
+      <span>◉ <span id="view-count">—</span> Views</span>
+      <button type="button" id="like-button" aria-pressed="false" disabled>♡ Like · <span id="like-count">—</span></button>
+    </div>
+    <p class="engagement-status" id="engagement-status" role="status"></p>
   </div>
-  <p class="engagement-status" id="engagement-status" role="status"></p>
-  <p>Ph.D. Student in Electrical and Computer Engineering<br>University of Pittsburgh</p>
-  <p>Photoacoustic Spectroscopy · Optical Fiber Sensors · Trace Gas Sensing · Demodulation Algorithm</p>
 </header>
 <nav>
   <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#gallery">Gallery</a><a href="#news">News</a><a href="#contact">Contact</a>

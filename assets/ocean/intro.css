@@ -1,0 +1,57 @@
+.intro {
+  --screen: 100vh;
+  --screen: 100svh;
+  --reveal: 1;
+  --hint: 0;
+  color: white;
+  text-align: center;
+  background: #061923;
+}
+.intro.scrub { height: calc(var(--screen) * 2.45); }
+.scene {
+  position: sticky;
+  top: 0;
+  height: var(--screen);
+  min-height: 410px;
+  overflow: hidden;
+  isolation: isolate;
+  background: url(dusk.jpg) 54% center / cover;
+  text-shadow: 0 2px 20px #07141d80;
+}
+.scene video, .scene::before, .scene::after {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.scene video { object-fit: cover; object-position: 54% center; z-index: -3; }
+.scene::before, .scene::after { content: ""; z-index: -2; }
+.scene::before { background: linear-gradient(#0b17296b, #14203538 27%, transparent 45%, transparent 63%, #03131dc7); }
+.scene::after { background: linear-gradient(#02172440,#04172399 53%,#061923); opacity: var(--reveal); }
+.identity, .bio, .explore { position: absolute; left: 0; right: 0; margin: auto; }
+.identity { top: calc(23% + 12% * var(--reveal)); transform: translateY(-50%); }
+.field, .explore { font: 500 clamp(10px,1vw,13px)/1.4 Arial,sans-serif; text-transform: uppercase; letter-spacing: .27em; }
+.intro h1 { font: 400 clamp(38px,7.3vw,118px)/1.12 Georgia,serif; letter-spacing: -.045em; margin: .12em 0 0; }
+.bio { top: 49%; padding: 0 18px; opacity: var(--reveal); transform: translateY(calc(30px * (1 - var(--reveal)))); }
+.bio p { margin: 0 auto 1em; font-size: clamp(16px,1.55vw,24px); line-height: 1.5; text-wrap: balance; }
+.bio p + p { color: #cce4ef; font-size: clamp(13px,1.15vw,18px); }
+.intro .engagement { top: auto; bottom: 20px; right: 24px; }
+.intro .engagement button { color: white; border-color: #ffffff6b; }
+.intro .engagement-status { top: auto; bottom: 51px; }
+.intro .explore { display: none; bottom: 7%; color: white; width: fit-content; font-size: 10px; text-decoration: none; opacity: var(--hint); }
+.scrub .explore { display: grid; justify-items: center; gap: 13px; }
+.explore:focus-visible { opacity: 1; }
+#about { scroll-margin-top: 105px; }
+@media (max-width: 700px) {
+  .intro h1 { font-size: 11vw; }
+  .intro .engagement { right: 12px; bottom: 10px; }
+  .intro .engagement-status { bottom: 36px; }
+  .intro .explore { bottom: 11%; }
+  .bio { top: 47%; }
+}
+@media (max-height: 530px) {
+  .identity { top: 22%; }
+  .intro h1 { font-size: min(9vw,52px); }
+  .bio { top: 41%; }
+  .bio p { font-size: 14px; }
+  .intro .explore { bottom: 12%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
