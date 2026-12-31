@@ -23,6 +23,9 @@
   pointer-events: none;
 }
 .scene video { object-fit: cover; object-position: 54% center; z-index: -3; }
+.scene .ambient { opacity: 0; transition: opacity .18s ease-out; }
+.scene .ambient.running { opacity: 1; transition-duration: .45s; }
+@media (prefers-reduced-motion: reduce) { .scene .ambient { display: none; } }
 .scene::before, .scene::after { content: ""; z-index: -2; }
 .scene::before { background: linear-gradient(#0b17296b, #14203538 27%, transparent 45%, transparent 63%, #03131dc7); }
 .scene::after { background: linear-gradient(#02172440,#04172399 53%,#061923); opacity: var(--reveal); }
